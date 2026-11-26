@@ -1,0 +1,94 @@
+<header class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <a routerLink="/films" class="text-sm text-ink-400 hover:text-brand-300">← Catalogue</a>
+    <h1 class="mt-1 font-display text-3xl font-bold">{{ editId() ? 'Modifier la fiche' : 'Ajouter un film' }}</h1>
+  </div>
+  @if (tmdb.isEnabled && !editId()) {
+    <a routerLink="/films/importer" class="btn-ghost">Plutôt importer depuis TMDB ?</a>
+  }
+</header>
+
+<div class="mt-8 grid gap-8 lg:grid-cols-[1fr_260px]">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="card grid gap-5 p-6 md:grid-cols-2" novalidate>
+    <div class="md:col-span-2">
+      <label for="title" class="label">Titre *</label>
+      <input id="title" formControlName="title" class="input" />
+      @if (c.title.touched && c.title.invalid) {
+        <p class="field-error">{{ c.title.hasError('maxlength') ? '120 caractères maximum.' : 'Le titre est obligatoire.' }}</p>
+      }
+    </div>
+
+    <div class="md:col-span-2">
+      <label for="originalTitle" class="label">Titre original</label>
+      <input id="originalTitle" formControlName="originalTitle" class="input" />
+    </div>
+
+    <div>
+      <label for="director" class="label">Réalisateur *</label>
+      <input id="director" formControlName="director" class="input" placeholder="ex. Agnès Varda" />
+      @if (c.director.touched && c.director.invalid) { <p class="field-error">Le réalisateur est obligatoire.</p> }
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label for="year" class="label">Année *</label>
+        <input id="year" type="number" formControlName="year" class="input" />
+        @if (c.year.touched && c.year.invalid) {
+          <p class="field-error">Entre 1888 et {{ maxYear }}.</p>
+        }
+      </div>
+      <div>
+        <label for="runtime" class="label">Durée (min) *</label>
+        <input id="runtime" type="number" formControlName="runtime" class="input" />
+        @if (c.runtime.touched && c.runtime.invalid) { <p class="field-error">Entre 1 et 600 min.</p> }
+      </div>
+    </div>
+
+    <!-- formGroupName : groupe imbriqué de cases à cocher -->
+    <fieldset class="md:col-span-2" formGroupName="genres">
+      <legend class="label">Genres * <span class="text-ink-400">({{ selectedGenres().length }} sélectionné{{ selectedGenres().length > 1 ? 's' : '' }})</span></legend>
+      <div class="flex flex-wrap gap-2">
+        @for (g of genres; track g) {
+          <label class="chip cursor-pointer select-none"
+                 [class]="c.genres.controls[g].value ? 'border-brand-500 bg-brand-500/20 text-brand-300' : 'border-ink-600 text-ink-200'">
+            <input type="checkbox" [formControlName]="g" class="sr-only" />{{ g }}
+          </label>
+        }
+      </div>
+      @if (c.genres.touched && c.genres.hasError('minSelected')) {
+        <p class="field-error">Choisissez au moins un genre.</p>
+      }
+    </fieldset>
+
+    <div class="md:col-span-2">
+      <label for="synopsis" class="label">Synopsis *</label>
+      <textarea id="synopsis" formControlName="synopsis" rows="4" class="input"></textarea>
+      <div class="flex justify-between text-xs">
+        <span class="text-red-400">
+          @if (c.synopsis.touched && c.synopsis.hasError('required')) { Le synopsis est obligatoire. }
+          @if (c.synopsis.touched && c.synopsis.hasError('minlength')) { 20 caractères minimum. }
+        </span>
+        <span class="text-ink-400">{{ c.synopsis.value.length }} / 600</span>
+      </div>
+    </div>
+
+    <div class="md:col-span-2">
+      <label for="posterUrl" class="label">URL de l'affiche <span class="text-ink-400">(optionnel — sinon une affiche est générée)</span></label>
+      <input id="posterUrl" formControlName="posterUrl" class="input" placeholder="https://…  ou  posters/mon-film.jpg" />
+      @if (c.posterUrl.touched && c.posterUrl.hasError('pattern')) {
+        <p class="field-error">URL web (https://…), chemin TMDB (/abc.jpg) ou fichier du dossier public (posters/film.jpg).</p>
+      }
+    </div>
+
+    <div class="flex gap-2 md:col-span-2">
+      <button type="submit" class="btn-primary" [disabled]="saving()">{{ saving() ? 'Enregistrement...' : editId() ? 'Enregistrer' : 'Ajouter le film' }}</button>
+      <a [routerLink]="editId() ? ['/films', editId()] : ['/films']" class="btn-ghost">Annuler</a>
+    </div>
+  </form>
+
+  <!-- Aperçu en direct : composant FilmCard réutilisé -->
+  <aside>
+    <p class="label">Aperçu</p>
+    <app-film-card [film]="preview()" [showActions]="false" />
+  </aside>
+</div>

@@ -1,0 +1,4 @@
+Déposez ici des affiches locales (jpg, png, webp).
+Angular sert le dossier public/ à la racine du site :
+  public/posters/inception.jpg  ->  http://localhost:4200/posters/inception.jpg
+Dans db.json (ou le formulaire), mettez simplement :  "posterUrl": "posters/inception.jpg"

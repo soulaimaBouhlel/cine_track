@@ -1,0 +1,46 @@
+<a routerLink="/films" class="text-sm text-ink-400 hover:text-brand-300">← Catalogue</a>
+<h1 class="mt-1 font-display text-3xl font-bold">Importer depuis TMDB</h1>
+
+@if (!tmdb.isEnabled) {
+  <!-- Instructions si aucune clé n'est configurée -->
+  <section class="card mt-6 max-w-2xl space-y-3 p-6 text-sm text-ink-200">
+    <p class="font-semibold text-ink-50">Aucune clé TMDB configurée.</p>
+    <ol class="list-decimal space-y-1 pl-5">
+      <li>Créez un compte gratuit sur <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener" class="text-sky-400 hover:underline">themoviedb.org</a>.</li>
+      <li>Dans Paramètres → API, demandez une clé (usage personnel / éducatif).</li>
+      <li>Collez la clé « API Key (v3) » dans <code class="rounded bg-ink-800 px-1">tmdbApiKey</code> du fichier <code class="rounded bg-ink-800 px-1">src/environments/environment.development.ts</code>.</li>
+      <li>Relancez <code class="rounded bg-ink-800 px-1">npm start</code>.</li>
+    </ol>
+    <p class="text-ink-400">Sans clé, l'application reste entièrement fonctionnelle avec les films de json-server.</p>
+  </section>
+} @else {
+  <section class="mt-6 flex flex-wrap items-center gap-4">
+    <div class="min-w-72 flex-1"><app-search-bar placeholder="Rechercher un film sur TMDB..." (search)="onSearch($event)" /></div>
+    <button type="button" class="btn-ghost" (click)="syncPosters()" [disabled]="syncing()">
+      {{ syncing() ? 'Synchronisation...' : 'Récupérer les affiches du catalogue' }}
+    </button>
+  </section>
+
+  @if (searching()) { <p class="mt-6 text-ink-400">Recherche...</p> }
+
+  <ul class="mt-6 grid gap-4 md:grid-cols-2">
+    @for (r of results(); track r.id) {
+      <li class="card flex gap-4 p-3">
+        <img [appPosterFallback]="tmdb.posterUrl(r.poster_path)" [posterTitle]="r.title" class="h-36 w-24 shrink-0 rounded-lg object-cover" />
+        <div class="flex min-w-0 flex-1 flex-col">
+          <h2 class="font-semibold">{{ r.title }} <span class="text-ink-400">({{ r.release_date | slice:0:4 }})</span></h2>
+          <p class="mt-1 text-xs text-ink-400">{{ r.overview | truncate:160 }}</p>
+          <div class="mt-auto pt-2">
+            @if (imported().has(r.id)) {
+              <span class="text-sm font-semibold text-mint-400">✓ Importé</span>
+            } @else {
+              <button type="button" class="btn-primary !py-1" (click)="importFilm(r)" [disabled]="importing().has(r.id)">
+                {{ importing().has(r.id) ? 'Import...' : 'Importer' }}
+              </button>
+            }
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+}

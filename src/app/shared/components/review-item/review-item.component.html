@@ -1,0 +1,40 @@
+<article class="flex gap-3 border-b border-ink-700 py-4 last:border-0">
+  <!-- Avatar : initiale du pseudo. Pipes prédéfinis `slice` (1re lettre) + `uppercase` -->
+  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-ink-950"
+       [style.background-color]="review.user?.avatarColor ?? '#ff7a1a'" aria-hidden="true">
+    {{ (review.user?.username ?? '?') | slice:0:1 | uppercase }}
+  </div>
+
+  <div class="min-w-0 flex-1">
+    <header class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+      @if (showFilm && review.film) {
+        <a [routerLink]="['/films', review.film.id]" class="font-semibold text-ink-50 hover:text-brand-300">{{ review.film.title }}</a>
+        @if (review.user) { <span class="text-xs text-ink-400">par {{ review.user.username }}</span> }
+      } @else {
+        <span class="font-semibold text-ink-50">{{ review.user?.username ?? 'Utilisateur' }}</span>
+      }
+      <app-star-rating [rating]="review.rating" [readonly]="true" size="sm" />
+      <!-- Directive personnalisée : couleur selon la note -->
+      <span [appRatingColor]="review.rating" class="text-xs">{{ review.rating }}/5</span>
+      <!-- Pipe personnalisé `timeAgo` + pipe prédéfini `date` en infobulle -->
+      <time class="text-xs text-ink-400" [attr.datetime]="review.createdAt"
+            [title]="review.createdAt | date:'fullDate'">{{ review.createdAt | timeAgo }}</time>
+    </header>
+
+    @if (review.spoiler && !spoilerRevealed()) {
+      <button type="button" (click)="spoilerRevealed.set(true)"
+              class="mt-2 rounded-md border border-dashed border-ink-600 px-3 py-2 text-xs text-ink-400 hover:border-brand-400 hover:text-brand-300">
+        ⚠ Contient des spoilers — cliquer pour afficher
+      </button>
+    } @else {
+      <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink-200">{{ review.text }}</p>
+    }
+
+    @if (canEdit) {
+      <div class="mt-2 flex gap-3 text-xs">
+        <button type="button" class="text-ink-400 hover:text-brand-300" (click)="edit.emit(review)">Modifier</button>
+        <button type="button" class="text-ink-400 hover:text-red-400" (click)="delete.emit(review)">Supprimer</button>
+      </div>
+    }
+  </div>
+</article>

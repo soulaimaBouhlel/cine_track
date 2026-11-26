@@ -1,0 +1,47 @@
+<!-- (ngSubmit) se déclenche au clic sur le bouton submit OU à la touche Entrée -->
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="card space-y-4 p-5" novalidate>
+  <h3 class="font-display text-lg font-semibold">{{ initial ? 'Modifier ma critique' : 'Donner mon avis' }}</h3>
+
+  <div>
+    <span class="label">Ma note</span>
+    <!-- Composant enfant imbriqué : la note remonte via (ratingChange) -->
+    <app-star-rating [rating]="c.rating.value" size="lg" (ratingChange)="setRating($event)" />
+    @if (c.rating.touched && c.rating.hasError('min')) {
+      <p class="field-error">Choisissez une note entre 1 et 5 étoiles.</p>
+    }
+  </div>
+
+  <div>
+    <label for="review-text" class="label">Ma critique</label>
+    <textarea id="review-text" formControlName="text" rows="4" class="input resize-y"
+              placeholder="Qu'avez-vous pensé du film ?"></textarea>
+    <div class="mt-1 flex justify-between text-xs">
+      <!-- Messages d'erreur selon le validateur qui a échoué -->
+      <span class="text-red-400">
+        @if (c.text.touched && c.text.errors; as e) {
+          @if (e['required']) { Le texte est obligatoire. }
+          @else if (e['whitespace']) { Le texte ne peut pas contenir que des espaces. }
+          @else if (e['minlength']) { Encore {{ e['minlength'].requiredLength - e['minlength'].actualLength }} caractères minimum. }
+          @else if (e['maxlength']) { {{ maxLength }} caractères maximum. }
+        }
+      </span>
+      <span [class.text-red-400]="c.text.value.length > maxLength" class="text-ink-400">
+        {{ c.text.value.length }} / {{ maxLength }}
+      </span>
+    </div>
+  </div>
+
+  <label class="flex items-center gap-2 text-sm text-ink-200">
+    <input type="checkbox" formControlName="spoiler" class="h-4 w-4 accent-brand-500" />
+    Ma critique contient des spoilers
+  </label>
+
+  <div class="flex gap-2">
+    <button type="submit" class="btn-primary" [disabled]="saving">
+      {{ saving ? 'Envoi...' : initial ? 'Enregistrer' : 'Publier' }}
+    </button>
+    @if (initial) {
+      <button type="button" class="btn-ghost" (click)="cancelled.emit()">Annuler</button>
+    }
+  </div>
+</form>

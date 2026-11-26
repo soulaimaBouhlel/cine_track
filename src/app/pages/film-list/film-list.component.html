@@ -1,0 +1,59 @@
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="font-display text-3xl font-bold">Catalogue</h1>
+    <p class="mt-1 text-sm text-ink-400">
+      <!-- Pluriel : on choisit le texte avec une condition ternaire -->
+      {{ films().length }} film{{ films().length > 1 ? 's' : '' }}
+      @if (genre()) { en <span class="text-brand-300">{{ genre() }}</span> }
+      @if (search()) { pour « {{ search() }} » }
+    </p>
+  </div>
+  @if (auth.isLoggedIn()) {
+    <div class="flex gap-2">
+      @if (tmdb.isEnabled) { <a routerLink="/films/importer" class="btn-ghost">Importer depuis TMDB</a> }
+      <a routerLink="/films/nouveau" class="btn-primary">+ Ajouter un film</a>
+    </div>
+  }
+</div>
+
+<div class="mt-6 grid gap-4 md:grid-cols-[1fr_220px]">
+  <!-- Composant enfant : il émet (search) après 300 ms sans frappe -->
+  <app-search-bar placeholder="Titre, réalisateur, mot du synopsis..." [term]="search()"
+                  (search)="updateFilters({ q: $event })" />
+  <label>
+    <span class="sr-only">Trier par</span>
+    <!-- Formulaire template-driven : [(ngModel)] + (ngModelChange) -->
+    <select class="input" [(ngModel)]="sort" (ngModelChange)="updateFilters({ tri: $event })" name="sort">
+      @for (option of sortOptions; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+<div class="mt-4">
+  <app-genre-filter [genres]="genres" [selected]="genre()" (selectedChange)="updateFilters({ genre: $event })" />
+</div>
+
+<div class="mt-8">
+  @if (loading()) {
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+      @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+        <div class="aspect-[2/3] animate-pulse rounded-xl bg-ink-800"></div>
+      }
+    </div>
+  } @else if (films().length === 0) {
+    <app-empty-state icon="🔍" title="Aucun film trouvé" message="Essayez un autre mot-clé ou retirez le filtre de genre.">
+      <!-- Ce bouton est "projeté" dans le <ng-content> de EmptyState -->
+      <button type="button" class="btn-ghost" (click)="resetFilters()">Réinitialiser les filtres</button>
+    </app-empty-state>
+  } @else {
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+      @for (film of films(); track film.id) {
+        <app-film-card [film]="film" [status]="library.statusOf(film.id)"
+                       (watchlistToggle)="actions.toggleWatchlist($event)"
+                       (markWatched)="actions.markWatched($event)" />
+      }
+    </div>
+  }
+</div>

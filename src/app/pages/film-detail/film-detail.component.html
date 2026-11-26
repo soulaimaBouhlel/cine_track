@@ -1,0 +1,124 @@
+@if (loading()) {
+  <div class="grid gap-8 md:grid-cols-[280px_1fr]">
+    <div class="aspect-[2/3] animate-pulse rounded-2xl bg-ink-800"></div>
+    <div class="space-y-4">
+      <div class="h-10 w-2/3 animate-pulse rounded bg-ink-800"></div>
+      <div class="h-4 w-1/3 animate-pulse rounded bg-ink-800"></div>
+      <div class="h-24 animate-pulse rounded bg-ink-800"></div>
+    </div>
+  </div>
+} @else if (notFound()) {
+  <app-empty-state icon="🎞️" title="Film introuvable" message="Ce film n'existe pas ou a été supprimé.">
+    <a routerLink="/films" class="btn-primary">Retour au catalogue</a>
+  </app-empty-state>
+} @else if (film(); as f) {
+  <!-- ===== En-tête du film ===== -->
+  <section class="grid gap-8 md:grid-cols-[280px_1fr]">
+    <img [appPosterFallback]="f.posterUrl" [posterTitle]="f.title" [posterGenre]="f.genres[0] ?? ''" [posterLookup]="f"
+         class="w-full max-w-[280px] rounded-2xl border border-ink-700 shadow-2xl shadow-black/40" />
+
+    <div>
+      <a routerLink="/films" class="text-sm text-ink-400 hover:text-brand-300">← Catalogue</a>
+      <h1 class="mt-2 font-display text-4xl font-bold leading-tight">{{ f.title }}</h1>
+      @if (f.originalTitle && f.originalTitle !== f.title) {
+        <p class="mt-1 italic text-ink-400">{{ f.originalTitle }}</p>
+      }
+      <p class="mt-3 text-ink-200">
+        {{ f.year }} · Réalisé par <span class="font-semibold text-ink-50">{{ f.director }}</span> · {{ f.runtime | duration }}
+      </p>
+
+      <div class="mt-3 flex flex-wrap gap-2">
+        @for (g of f.genres; track g) {
+          <a routerLink="/films" [queryParams]="{ genre: g }" class="chip border-ink-600 text-ink-200 hover:border-brand-400 hover:text-brand-300">{{ g }}</a>
+        }
+      </div>
+
+      <p class="mt-6 max-w-2xl leading-relaxed text-ink-200">{{ f.synopsis }}</p>
+
+      <!-- ===== Actions bibliothèque ===== -->
+      <div class="mt-6 flex flex-wrap gap-2">
+        @switch (status()) {
+          @case ('watched') {
+            <span class="btn border border-mint-500 bg-mint-500/15 text-mint-400">✓ Vu</span>
+            <button type="button" class="btn-ghost" (click)="setStatus(null)">Retirer</button>
+          }
+          @case ('watchlist') {
+            <span class="btn border border-sky-500 bg-sky-500/15 text-sky-300">⏱ Dans ma watchlist</span>
+            <button type="button" class="btn-primary" (click)="setStatus('watched')">Je l'ai vu</button>
+            <button type="button" class="btn-ghost" (click)="setStatus(null)">Retirer</button>
+          }
+          @default {
+            <button type="button" class="btn-primary" (click)="setStatus('watchlist')">+ Ajouter à ma watchlist</button>
+            <button type="button" class="btn-ghost" (click)="setStatus('watched')">👁 Je l'ai déjà vu</button>
+          }
+        }
+        @if (auth.isLoggedIn()) {
+          <a [routerLink]="['/films', f.id, 'modifier']" class="btn-ghost">✎ Modifier la fiche</a>
+        }
+      </div>
+
+      <!-- ===== Note moyenne + histogramme ===== -->
+      <div class="card mt-8 grid max-w-xl gap-6 p-5 sm:grid-cols-[auto_1fr]">
+        <div class="text-center">
+          <!-- Pipe prédéfini `number` : '1.1-1' = au moins 1 chiffre avant, exactement 1 après la virgule -->
+          <p class="font-display text-5xl font-bold" [appRatingColor]="average()">
+            {{ average() !== null ? (average() | number:'1.1-1') : '—' }}
+          </p>
+          <app-star-rating [rating]="average()" [readonly]="true" />
+          <p class="mt-1 text-xs text-ink-400">{{ reviews().length }} critique{{ reviews().length > 1 ? 's' : '' }}</p>
+        </div>
+        <ul class="space-y-1.5" aria-label="Répartition des notes">
+          @for (row of distribution(); track row.stars) {
+            <li class="flex items-center gap-2 text-xs">
+              <span class="w-6 text-right text-ink-400">{{ row.stars }}★</span>
+              <div class="h-2 flex-1 overflow-hidden rounded-full bg-ink-800">
+                <div class="h-full rounded-full bg-brand-500 transition-all" [style.width.%]="row.percent"></div>
+              </div>
+              <span class="w-5 text-ink-400">{{ row.count }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Critiques ===== -->
+  <section class="mt-14 grid gap-8 lg:grid-cols-[1fr_380px]">
+    <div>
+      <h2 class="mb-4 font-display text-2xl font-semibold">Critiques</h2>
+      <!-- Le parent écoute les événements relayés par ReviewList (qui viennent de ReviewItem) -->
+      <app-review-list [reviews]="reviews()" [currentUserId]="auth.currentUser()?.id ?? null"
+                       (edit)="onEditReview($event)" (delete)="onDeleteReview($event)" />
+    </div>
+
+    <aside id="review-form">
+      @if (!auth.isLoggedIn()) {
+        <app-empty-state icon="✍️" title="Envie de donner votre avis ?" message="Connectez-vous pour noter ce film et écrire une critique.">
+          <a routerLink="/connexion" [queryParams]="{ returnUrl: '/films/' + f.id }" class="btn-primary">Se connecter</a>
+        </app-empty-state>
+      } @else if (myReview() && !editing()) {
+        <div class="card p-5 text-sm text-ink-200">
+          <p>Vous avez déjà noté ce film {{ myReview()!.rating }}/5.</p>
+          <button type="button" class="btn-ghost mt-3" (click)="onEditReview(myReview()!)">Modifier ma critique</button>
+        </div>
+      } @else {
+        <!-- [initial] : null = création, une critique = modification -->
+        <app-review-form [initial]="editing()" [saving]="saving()"
+                         (submitted)="onReviewSubmitted($event)" (cancelled)="editing.set(null)" />
+      }
+    </aside>
+  </section>
+
+  <!-- ===== Films similaires (même algorithme que les recommandations) ===== -->
+  @if (similar().length) {
+    <section class="mt-14">
+      <h2 class="mb-4 font-display text-2xl font-semibold">Si vous avez aimé {{ f.title }}</h2>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        @for (s of similar(); track s.id) {
+          <app-film-card [film]="s" [status]="library.statusOf(s.id)"
+                         (watchlistToggle)="actions.toggleWatchlist($event)" (markWatched)="actions.markWatched($event)" />
+        }
+      </div>
+    </section>
+  }
+}

@@ -1,0 +1,79 @@
+<header class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="text-sm font-semibold uppercase tracking-widest text-brand-400">Recommandé pour {{ auth.currentUser()?.username }}</p>
+    <h1 class="mt-1 font-display text-3xl font-bold">Vos prochains coups de cœur</h1>
+    <p class="mt-1 max-w-2xl text-sm text-ink-400">
+      Calculé à partir de vos notes, de votre watchlist et des films que vous avez vus
+      (filtrage basé sur le contenu : genres, réalisateurs, époque).
+    </p>
+  </div>
+  <button type="button" class="btn-ghost" (click)="refresh()" [disabled]="loading()">↻ Actualiser</button>
+</header>
+
+@if (loading()) {
+  <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+    @for (i of [1, 2, 3, 4, 5, 6]; track i) { <div class="aspect-[2/3] animate-pulse rounded-xl bg-ink-800"></div> }
+  </div>
+} @else if (result(); as r) {
+  @if (r.mode === 'popular') {
+    <div class="mt-6 rounded-xl border border-sky-500/40 bg-sky-500/10 px-4 py-3 text-sm text-sky-200">
+      Nous ne connaissons pas encore vos goûts : voici les films les plus appréciés de la communauté.
+      Notez quelques films ou ajoutez-les à votre watchlist pour des suggestions personnalisées.
+    </div>
+  } @else {
+    <!-- ===== Profil de goûts (barres proportionnelles) ===== -->
+    <section class="card mt-6 p-5">
+      <h2 class="text-sm font-semibold text-ink-200">Ce que l'algorithme a compris de vous</h2>
+      <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        @for (taste of r.topTastes; track taste.label) {
+          <li>
+            <div class="flex justify-between text-xs"><span class="font-medium">{{ taste.label }}</span><span class="text-ink-400">{{ taste.weight }}</span></div>
+            <div class="mt-1 h-1.5 rounded-full bg-ink-800"><div class="h-full rounded-full bg-brand-500" [style.width.%]="tasteWidth(taste.weight)"></div></div>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (r.items.length) {
+    <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      @for (item of r.items; track item.film.id) {
+        <div class="flex flex-col gap-1">
+          <!-- Pipe prédéfini `percent` : 0.87 => "87 %" -->
+          <p class="text-xs font-semibold text-brand-300">{{ item.score | percent }} de correspondance</p>
+          <app-film-card class="flex-1" [film]="item.film" [score]="item.score" [reasons]="item.reasons"
+                         [status]="library.statusOf(item.film.id)"
+                         (watchlistToggle)="actions.toggleWatchlist($event)" (markWatched)="actions.markWatched($event)" />
+        </div>
+      }
+    </div>
+  } @else {
+    <app-empty-state class="mt-8 block" icon="🏆" title="Vous avez tout vu !" message="Ajoutez de nouveaux films au catalogue pour obtenir d'autres suggestions.">
+      <a routerLink="/films/nouveau" class="btn-primary">Ajouter un film</a>
+    </app-empty-state>
+  }
+}
+
+<!-- ===== Suggestions externes TMDB (optionnel) ===== -->
+<section class="mt-14">
+  <h2 class="font-display text-2xl font-semibold">Suggestions TMDB</h2>
+  @if (!tmdb.isEnabled) {
+    <p class="mt-2 text-sm text-ink-400">
+      Ajoutez une clé API TMDB gratuite dans <code class="rounded bg-ink-800 px-1">src/environments/environment.development.ts</code>
+      pour afficher les recommandations de The Movie Database.
+    </p>
+  } @else if (tmdbSuggestions().length) {
+    <p class="mt-1 text-sm text-ink-400">Parce que vous avez aimé <span class="text-ink-50">{{ tmdbSource() }}</span> :</p>
+    <div class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+      @for (s of tmdbSuggestions(); track s.id) {
+        <figure>
+          <img [appPosterFallback]="tmdb.posterUrl(s.poster_path)" [posterTitle]="s.title" class="aspect-[2/3] w-full rounded-lg object-cover" />
+          <figcaption class="mt-1 text-xs text-ink-200">{{ s.title }}</figcaption>
+        </figure>
+      }
+    </div>
+    <a routerLink="/films/importer" class="mt-4 inline-block text-sm text-brand-300 hover:underline">Importer des films depuis TMDB →</a>
+  } @else {
+    <p class="mt-2 text-sm text-ink-400">Notez un film (4★ ou plus) pour obtenir des suggestions TMDB.</p>
+  }
+</section>

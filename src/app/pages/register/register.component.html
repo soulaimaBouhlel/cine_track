@@ -1,0 +1,108 @@
+<section class="mx-auto max-w-lg">
+  <h1 class="text-center font-display text-3xl font-bold">Créer un compte</h1>
+  <p class="mt-2 text-center text-sm text-ink-400">
+    Déjà inscrit ? <a routerLink="/connexion" class="text-brand-300 hover:underline">Connectez-vous</a>
+  </p>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="card mt-8 space-y-5 p-6" novalidate>
+    @if (serverError()) {
+      <p class="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300" role="alert">{{ serverError() }}</p>
+    }
+
+    <!-- ===== Pseudo ===== -->
+    <div>
+      <label for="username" class="label">Pseudo</label>
+      <input id="username" formControlName="username" class="input" autocomplete="username" placeholder="ex. cinephile_42" />
+      @if (c.username.pending) {
+        <p class="mt-1 text-xs text-sky-300">Vérification de la disponibilité...</p>
+      }
+      @if (showError('username')) {
+        <p class="field-error">
+          @if (c.username.hasError('required')) { Le pseudo est obligatoire. }
+          @else if (c.username.hasError('minlength')) { 3 caractères minimum. }
+          @else if (c.username.hasError('maxlength')) { 20 caractères maximum. }
+          @else if (c.username.hasError('pattern')) { Uniquement minuscules, chiffres et « _ ». }
+          @else if (c.username.hasError('usernameTaken')) { Ce pseudo est déjà pris. }
+        </p>
+      }
+    </div>
+
+    <!-- ===== Email ===== -->
+    <div>
+      <label for="email" class="label">Email</label>
+      <input id="email" type="email" formControlName="email" class="input" autocomplete="email" placeholder="vous@exemple.tn" />
+      @if (c.email.pending) {
+        <p class="mt-1 text-xs text-sky-300">Vérification de l'email...</p>
+      }
+      @if (showError('email')) {
+        <p class="field-error">
+          @if (c.email.hasError('required')) { L'email est obligatoire. }
+          @else if (c.email.hasError('email')) { Format d'email invalide. }
+          @else if (c.email.hasError('emailTaken')) { Un compte existe déjà avec cet email. }
+        </p>
+      }
+    </div>
+
+    <!-- ===== Mot de passe + indicateur de force ===== -->
+    <div>
+      <label for="password" class="label">Mot de passe</label>
+      <input id="password" type="password" formControlName="password" class="input" autocomplete="new-password" />
+      <div class="mt-2 grid grid-cols-4 gap-1" aria-hidden="true">
+        @for (level of [1, 2, 3, 4]; track level) {
+          <div class="h-1 rounded-full"
+               [class.bg-red-500]="passwordStrength() >= level && passwordStrength() <= 1"
+               [class.bg-amber-400]="passwordStrength() >= level && passwordStrength() === 2"
+               [class.bg-mint-500]="passwordStrength() >= level && passwordStrength() >= 3"
+               [class.bg-ink-700]="passwordStrength() < level"></div>
+        }
+      </div>
+      @if (showError('password')) {
+        <p class="field-error">
+          @if (c.password.hasError('required')) { Le mot de passe est obligatoire. }
+          @else if (c.password.hasError('minlength')) { 8 caractères minimum. }
+          @else if (c.password.hasError('strongPassword')) {
+            Il manque :
+            @if (c.password.getError('strongPassword').uppercase) { une majuscule }
+            @if (c.password.getError('strongPassword').uppercase && c.password.getError('strongPassword').digit) { et }
+            @if (c.password.getError('strongPassword').digit) { un chiffre }.
+          }
+        </p>
+      }
+    </div>
+
+    <!-- ===== Confirmation : erreur portée par le GROUPE (passwordMismatch) ===== -->
+    <div>
+      <label for="confirmPassword" class="label">Confirmer le mot de passe</label>
+      <input id="confirmPassword" type="password" formControlName="confirmPassword" class="input" autocomplete="new-password"
+             [class.!border-red-500]="form.hasError('passwordMismatch') && c.confirmPassword.touched" />
+      @if (c.confirmPassword.touched && (c.confirmPassword.hasError('required') || form.hasError('passwordMismatch'))) {
+        <p class="field-error">
+          {{ c.confirmPassword.hasError('required') ? 'Veuillez confirmer le mot de passe.' : 'Les mots de passe ne correspondent pas.' }}
+        </p>
+      }
+    </div>
+
+    <!-- ===== Bio (optionnelle) ===== -->
+    <div>
+      <label for="bio" class="label">Bio <span class="text-ink-400">(optionnel)</span></label>
+      <textarea id="bio" formControlName="bio" rows="2" class="input" placeholder="Vos genres préférés, vos réalisateurs fétiches..."></textarea>
+      <p class="mt-1 text-right text-xs" [class.text-red-400]="c.bio.invalid" [class.text-ink-400]="c.bio.valid">
+        {{ c.bio.value.length }} / {{ bioMax }}
+      </p>
+    </div>
+
+    <label class="flex items-start gap-2 text-sm text-ink-200">
+      <input type="checkbox" formControlName="acceptTerms" class="mt-0.5 h-4 w-4 accent-brand-500" />
+      <span>J'accepte que mes critiques soient visibles publiquement.</span>
+    </label>
+    @if (showError('acceptTerms')) {
+      <p class="field-error -mt-3">Vous devez accepter pour continuer.</p>
+    }
+
+    <button type="submit" class="btn-primary w-full" [disabled]="submitting() || form.pending">
+      {{ submitting() ? 'Création du compte...' : 'Créer mon compte' }}
+    </button>
+    <!-- Aide visuelle : état global du formulaire (pratique pour la démo) -->
+    <p class="text-center text-xs text-ink-400">Statut du formulaire : <span class="font-mono">{{ form.status }}</span></p>
+  </form>
+</section>

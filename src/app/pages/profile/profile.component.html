@@ -1,0 +1,75 @@
+@if (auth.currentUser(); as user) {
+  <!-- ===== En-tête du profil ===== -->
+  <section class="card flex flex-col gap-6 p-6 md:flex-row md:items-center">
+    <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-3xl font-bold text-ink-950"
+         [style.background-color]="user.avatarColor">{{ user.username | slice:0:1 | uppercase }}</div>
+    <div class="flex-1">
+      <!-- Pipe prédéfini `titlecase` : "demo" => "Demo" -->
+      <h1 class="font-display text-3xl font-bold">{{ user.username | titlecase }}</h1>
+      <p class="text-sm text-ink-400">Membre depuis le {{ user.createdAt | date:'longDate' }} · {{ user.email }}</p>
+      @if (user.bio) { <p class="mt-2 text-ink-200">{{ user.bio }}</p> }
+    </div>
+    <a routerLink="/recommandations" class="btn-primary self-start md:self-center">Voir mes recommandations →</a>
+  </section>
+
+  <!-- ===== Statistiques ===== -->
+  <section class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+    <div class="card p-4"><p class="text-3xl font-bold text-mint-400">{{ library.watchedCount() }}</p><p class="text-sm text-ink-400">films vus</p></div>
+    <div class="card p-4"><p class="text-3xl font-bold text-sky-400">{{ library.watchlistCount() }}</p><p class="text-sm text-ink-400">dans la watchlist</p></div>
+    <div class="card p-4"><p class="text-3xl font-bold text-brand-400">{{ reviews().length }}</p><p class="text-sm text-ink-400">critiques</p></div>
+    <div class="card p-4">
+      <p class="text-3xl font-bold">{{ averageGiven() !== null ? (averageGiven() | number:'1.1-1') : '—' }}</p>
+      <p class="text-sm text-ink-400">note moyenne donnée @if (favoriteGenre()) { · fan de {{ favoriteGenre() }} }</p>
+    </div>
+  </section>
+
+  <!-- ===== Onglets ===== -->
+  <div class="mt-10 flex gap-2 border-b border-ink-700" role="tablist">
+    @for (tab of tabs; track tab.id) {
+      <button type="button" role="tab" [attr.aria-selected]="activeTab() === tab.id" (click)="activeTab.set(tab.id)"
+              class="-mb-px border-b-2 px-4 py-2 text-sm font-semibold transition"
+              [ngClass]="activeTab() === tab.id ? 'border-brand-500 text-brand-300' : 'border-transparent text-ink-400 hover:text-ink-50'">
+        {{ tab.label }} <span class="ml-1 rounded-full bg-ink-800 px-2 text-xs">{{ countFor(tab.id) }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="mt-6">
+    @if (loading()) {
+      <p class="text-ink-400">Chargement...</p>
+    } @else {
+      @switch (activeTab()) {
+        @case ('watchlist') {
+          @if (watchlist().length) {
+            <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              @for (film of watchlist(); track film.id) {
+                <app-film-card [film]="film" [status]="library.statusOf(film.id)"
+                               (watchlistToggle)="actions.toggleWatchlist($event)" (markWatched)="actions.markWatched($event)" />
+              }
+            </div>
+          } @else {
+            <app-empty-state icon="⏱" title="Votre watchlist est vide" message="Ajoutez des films que vous voulez voir plus tard.">
+              <a routerLink="/films" class="btn-primary">Explorer le catalogue</a>
+            </app-empty-state>
+          }
+        }
+        @case ('watched') {
+          @if (watched().length) {
+            <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              @for (film of watched(); track film.id) {
+                <app-film-card [film]="film" status="watched" [showActions]="false" />
+              }
+            </div>
+          } @else {
+            <app-empty-state icon="👁" title="Aucun film vu pour l'instant" message="Marquez les films que vous avez vus pour améliorer vos recommandations." />
+          }
+        }
+        @case ('reviews') {
+          <app-review-list [reviews]="reviews()" [currentUserId]="user.id" [showFilm]="true"
+                           emptyMessage="Notez un film depuis sa fiche pour écrire votre première critique."
+                           (delete)="onDeleteReview($event)" (edit)="onEditReview($event)" />
+        }
+      }
+    }
+  </div>
+}

@@ -1,0 +1,68 @@
+<header class="sticky top-0 z-40 border-b border-ink-800 bg-ink-950/85 backdrop-blur">
+  <nav class="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3" aria-label="Navigation principale">
+    <!-- Logo : 3 points de couleur (comme Letterboxd) -->
+    <a routerLink="/" class="flex items-center gap-2" (click)="menuOpen.set(false)">
+      <span class="flex gap-0.5" aria-hidden="true">
+        <span class="h-3 w-3 rounded-full bg-brand-500"></span>
+        <span class="h-3 w-3 rounded-full bg-mint-400"></span>
+        <span class="h-3 w-3 rounded-full bg-sky-400"></span>
+      </span>
+      <span class="font-display text-xl font-bold tracking-tight">CinéTrack</span>
+    </a>
+
+    <!-- routerLinkActive ajoute la classe quand la route est active -->
+    <ul class="hidden items-center gap-1 md:flex">
+      @for (link of links; track link.path) {
+        <li>
+          <a [routerLink]="link.path" routerLinkActive="bg-ink-800 text-brand-300"
+             [routerLinkActiveOptions]="{ exact: link.exact }"
+             class="rounded-lg px-3 py-2 text-sm font-medium text-ink-200 hover:text-ink-50">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+
+    <div class="ml-auto hidden items-center gap-3 md:flex">
+      @if (auth.currentUser(); as user) {
+        <a routerLink="/films/nouveau" class="btn-ghost !px-3 !py-1.5">+ Ajouter un film</a>
+        <a routerLink="/profil" routerLinkActive="ring-2 ring-brand-500"
+           class="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 hover:bg-ink-800">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-ink-950"
+                [style.background-color]="user.avatarColor">{{ user.username | slice:0:1 | uppercase }}</span>
+          <span class="text-sm font-medium">{{ user.username }}</span>
+          @if (library.watchlistCount() > 0) {
+            <span class="rounded-full bg-sky-500 px-1.5 text-xs font-bold text-ink-950"
+                  title="Films dans votre watchlist">{{ library.watchlistCount() }}</span>
+          }
+        </a>
+        <button type="button" class="text-sm text-ink-400 hover:text-red-300" (click)="logout()">Déconnexion</button>
+      } @else {
+        <a routerLink="/connexion" class="text-sm font-medium text-ink-200 hover:text-ink-50">Connexion</a>
+        <a routerLink="/inscription" class="btn-primary !py-1.5">Créer un compte</a>
+      }
+    </div>
+
+    <!-- Bouton menu mobile (écrans < md) -->
+    <button type="button" class="ml-auto rounded-lg p-2 text-ink-200 hover:bg-ink-800 md:hidden"
+            (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Menu">
+      {{ menuOpen() ? '✕' : '☰' }}
+    </button>
+  </nav>
+
+  @if (menuOpen()) {
+    <div class="border-t border-ink-800 px-4 py-3 md:hidden">
+      <ul class="flex flex-col gap-1">
+        @for (link of links; track link.path) {
+          <li><a [routerLink]="link.path" (click)="menuOpen.set(false)" class="block rounded-lg px-3 py-2 text-sm hover:bg-ink-800">{{ link.label }}</a></li>
+        }
+        @if (auth.isLoggedIn()) {
+          <li><a routerLink="/profil" (click)="menuOpen.set(false)" class="block rounded-lg px-3 py-2 text-sm hover:bg-ink-800">Mon profil ({{ library.watchlistCount() }} à voir)</a></li>
+          <li><a routerLink="/films/nouveau" (click)="menuOpen.set(false)" class="block rounded-lg px-3 py-2 text-sm hover:bg-ink-800">Ajouter un film</a></li>
+          <li><button type="button" (click)="logout()" class="w-full rounded-lg px-3 py-2 text-left text-sm text-red-300 hover:bg-ink-800">Déconnexion</button></li>
+        } @else {
+          <li><a routerLink="/connexion" (click)="menuOpen.set(false)" class="block rounded-lg px-3 py-2 text-sm hover:bg-ink-800">Connexion</a></li>
+          <li><a routerLink="/inscription" (click)="menuOpen.set(false)" class="block rounded-lg px-3 py-2 text-sm text-brand-300 hover:bg-ink-800">Créer un compte</a></li>
+        }
+      </ul>
+    </div>
+  }
+</header>

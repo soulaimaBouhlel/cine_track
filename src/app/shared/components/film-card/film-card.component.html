@@ -1,0 +1,73 @@
+<article class="group flex h-full flex-col overflow-hidden rounded-xl border border-ink-700 bg-ink-900 transition hover:-translate-y-1 hover:border-brand-500/60 hover:shadow-lg hover:shadow-brand-500/10">
+
+  <!-- [routerLink] construit l'URL /films/12 (navigation sans recharger la page) -->
+  <a [routerLink]="['/films', film.id]" class="relative block aspect-[2/3] overflow-hidden bg-ink-800" [attr.aria-label]="film.title">
+    <!-- Directive personnalisée : affiche générée si posterUrl est vide ou cassée -->
+    <img [appPosterFallback]="film.posterUrl" [posterTitle]="film.title" [posterGenre]="film.genres[0] ?? ''" [posterLookup]="film"
+         class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy" />
+
+    <!-- Badge de statut : @switch choisit un bloc selon la valeur -->
+    @switch (status) {
+      @case ('watched') {
+        <span class="absolute left-2 top-2 rounded-full bg-mint-500 px-2 py-0.5 text-xs font-bold text-ink-950">✓ Vu</span>
+      }
+      @case ('watchlist') {
+        <span class="absolute left-2 top-2 rounded-full bg-sky-500 px-2 py-0.5 text-xs font-bold text-ink-950">⏱ À voir</span>
+      }
+    }
+
+    @if (score !== null) {
+      <!-- [ngStyle] : style calculé dynamiquement (largeur de la barre = score) -->
+      <div class="absolute inset-x-0 bottom-0 h-1.5 bg-ink-950/70">
+        <div class="h-full bg-brand-500" [ngStyle]="{ width: score * 100 + '%' }"></div>
+      </div>
+    }
+  </a>
+
+  <div class="flex flex-1 flex-col gap-2 p-3">
+    <div>
+      <h3 class="font-display text-base font-semibold leading-tight text-ink-50 group-hover:text-brand-300">
+        <a [routerLink]="['/films', film.id]">{{ film.title }}</a>
+      </h3>
+      <!-- Pipe personnalisé `duration` : 148 => "2h28" -->
+      <p class="mt-0.5 text-xs text-ink-400">{{ film.year }} · {{ film.runtime | duration:'short' }} · {{ film.director | truncate:28 }}</p>
+    </div>
+
+    @if (stats; as s) {
+      <div class="flex items-center gap-2 whitespace-nowrap text-xs">
+        @if (s.averageRating !== null) {
+          <app-star-rating [rating]="s.averageRating" [readonly]="true" size="sm" />
+          <span [appRatingColor]="s.averageRating">{{ s.averageRating }}</span>
+          <span class="text-ink-400">({{ s.reviewCount }})</span>
+        } @else {
+          <span class="text-ink-400">Pas encore noté</span>
+        }
+      </div>
+    }
+
+    @if (reasons.length) {
+      <div class="flex flex-wrap gap-1">
+        @for (reason of reasons; track reason) {
+          <span class="rounded bg-brand-500/15 px-1.5 py-0.5 text-[11px] text-brand-300">{{ reason }}</span>
+        }
+      </div>
+    }
+
+    @if (showActions) {
+      <div class="mt-auto flex gap-2 pt-1">
+        <!-- [ngClass] avec un objet : chaque classe est ajoutée si sa condition est vraie -->
+        <button type="button" (click)="watchlistToggle.emit(film)" [disabled]="status === 'watched'"
+                class="flex-1 rounded-md border px-2 py-1.5 text-xs font-semibold transition"
+                [ngClass]="status === 'watchlist'
+                  ? 'border-sky-400 bg-sky-500/15 text-sky-300'
+                  : 'border-ink-600 text-ink-200 hover:border-sky-400 hover:text-sky-300'"
+                [attr.aria-pressed]="status === 'watchlist'">
+          {{ status === 'watchlist' ? '✓ Watchlist' : '+ Watchlist' }}
+        </button>
+        <button type="button" (click)="markWatched.emit(film)" [disabled]="status === 'watched'"
+                class="rounded-md border border-ink-600 px-2 py-1.5 text-xs font-semibold text-ink-200 transition hover:border-mint-400 hover:text-mint-400"
+                title="Marquer comme vu">👁</button>
+      </div>
+    }
+  </div>
+</article>

@@ -1,0 +1,23 @@
+<!--
+  role="radiogroup" + aria-label : accessibilité (lecteurs d'écran).
+  (mouseleave) remet l'aperçu à zéro quand la souris quitte les étoiles.
+-->
+<div class="inline-flex items-center gap-0.5" [ngClass]="sizeClass"
+     [attr.role]="readonly ? 'img' : 'radiogroup'"
+     [attr.aria-label]="'Note : ' + (rating ?? 0) + ' sur 5'"
+     (mouseleave)="hovered.set(0)">
+  @for (star of stars; track star) {
+    <button type="button"
+            class="leading-none transition-transform"
+            [ngClass]="{
+              'text-brand-500': isFilled(star),
+              'text-ink-600': !isFilled(star),
+              'cursor-pointer hover:scale-125': !readonly,
+              'cursor-default': readonly
+            }"
+            [disabled]="readonly"
+            [attr.aria-label]="star + ' étoile' + (star > 1 ? 's' : '')"
+            (click)="select(star)"
+            (mouseenter)="hover(star)">★</button>
+  }
+</div>

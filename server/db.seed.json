@@ -1,0 +1,1021 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "demo",
+      "email": "demo@cinetrack.tn",
+      "password": "Demo1234",
+      "bio": "Fan de science-fiction et de films à twist.",
+      "avatarColor": "#f97316",
+      "createdAt": "2026-09-01T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "username": "yasmine",
+      "email": "yasmine@cinetrack.tn",
+      "password": "Yasmine123",
+      "bio": "Animation japonaise et romances, toujours.",
+      "avatarColor": "#10b981",
+      "createdAt": "2026-09-12T18:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "username": "karim",
+      "email": "karim@cinetrack.tn",
+      "password": "Karim1234",
+      "bio": "Thrillers, polars et films d'horreur.",
+      "avatarColor": "#38bdf8",
+      "createdAt": "2026-10-03T21:15:00.000Z"
+    }
+  ],
+  "films": [
+    {
+      "id": 1,
+      "tmdbId": 278,
+      "wikiTitle": "The Shawshank Redemption",
+      "title": "Les Évadés",
+      "originalTitle": "The Shawshank Redemption",
+      "year": 1994,
+      "director": "Frank Darabont",
+      "genres": [
+        "Drame"
+      ],
+      "runtime": 142,
+      "synopsis": "Condamné à perpétuité pour un double meurtre qu'il dit ne pas avoir commis, un banquier se lie d'amitié avec un détenu et garde l'espoir pendant vingt ans.",
+      "posterUrl": ""
+    },
+    {
+      "id": 2,
+      "tmdbId": 238,
+      "wikiTitle": "The Godfather",
+      "title": "Le Parrain",
+      "originalTitle": "The Godfather",
+      "year": 1972,
+      "director": "Francis Ford Coppola",
+      "genres": [
+        "Crime",
+        "Drame"
+      ],
+      "runtime": 175,
+      "synopsis": "Le patriarche vieillissant d'une famille mafieuse new-yorkaise transmet peu à peu son empire à son plus jeune fils, qui voulait rester à l'écart.",
+      "posterUrl": ""
+    },
+    {
+      "id": 3,
+      "tmdbId": 155,
+      "wikiTitle": "The Dark Knight",
+      "title": "The Dark Knight",
+      "originalTitle": "The Dark Knight",
+      "year": 2008,
+      "director": "Christopher Nolan",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "runtime": 152,
+      "synopsis": "Batman, le lieutenant Gordon et le procureur Harvey Dent font face au Joker, un criminel imprévisible décidé à plonger Gotham dans le chaos.",
+      "posterUrl": ""
+    },
+    {
+      "id": 4,
+      "tmdbId": 680,
+      "wikiTitle": "Pulp Fiction",
+      "title": "Pulp Fiction",
+      "originalTitle": "Pulp Fiction",
+      "year": 1994,
+      "director": "Quentin Tarantino",
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "runtime": 154,
+      "synopsis": "Deux tueurs à gages, un boxeur, la femme d'un gangster et un couple de braqueurs : plusieurs histoires de Los Angeles se croisent dans le désordre.",
+      "posterUrl": ""
+    },
+    {
+      "id": 5,
+      "tmdbId": 550,
+      "wikiTitle": "Fight Club",
+      "title": "Fight Club",
+      "originalTitle": "Fight Club",
+      "year": 1999,
+      "director": "David Fincher",
+      "genres": [
+        "Drame",
+        "Thriller"
+      ],
+      "runtime": 139,
+      "synopsis": "Un employé insomniaque rencontre un vendeur de savon charismatique ; ensemble, ils fondent un club de combat clandestin qui dégénère.",
+      "posterUrl": ""
+    },
+    {
+      "id": 6,
+      "tmdbId": 27205,
+      "wikiTitle": "Inception",
+      "title": "Inception",
+      "originalTitle": "Inception",
+      "year": 2010,
+      "director": "Christopher Nolan",
+      "genres": [
+        "Science-fiction",
+        "Action",
+        "Thriller"
+      ],
+      "runtime": 148,
+      "synopsis": "Un voleur spécialisé dans l'extraction de secrets à travers les rêves reçoit une mission inverse : implanter une idée dans l'esprit d'un héritier.",
+      "posterUrl": ""
+    },
+    {
+      "id": 7,
+      "tmdbId": 157336,
+      "wikiTitle": "Interstellar (film)",
+      "title": "Interstellar",
+      "originalTitle": "Interstellar",
+      "year": 2014,
+      "director": "Christopher Nolan",
+      "genres": [
+        "Science-fiction",
+        "Aventure",
+        "Drame"
+      ],
+      "runtime": 169,
+      "synopsis": "Alors que la Terre se meurt, un ancien pilote traverse un trou de ver avec une équipe de scientifiques pour trouver une nouvelle planète habitable.",
+      "posterUrl": ""
+    },
+    {
+      "id": 8,
+      "tmdbId": 603,
+      "wikiTitle": "The Matrix",
+      "title": "Matrix",
+      "originalTitle": "The Matrix",
+      "year": 1999,
+      "director": "Lana Wachowski et Lilly Wachowski",
+      "genres": [
+        "Science-fiction",
+        "Action"
+      ],
+      "runtime": 136,
+      "synopsis": "Un hacker découvre que le monde qu'il connaît est une simulation créée par des machines et rejoint la résistance humaine.",
+      "posterUrl": ""
+    },
+    {
+      "id": 9,
+      "tmdbId": 13,
+      "wikiTitle": "Forrest Gump",
+      "title": "Forrest Gump",
+      "originalTitle": "Forrest Gump",
+      "year": 1994,
+      "director": "Robert Zemeckis",
+      "genres": [
+        "Drame",
+        "Romance",
+        "Comédie"
+      ],
+      "runtime": 142,
+      "synopsis": "Un homme simple et bienveillant traverse trente ans d'histoire américaine sans jamais cesser de penser à son amour d'enfance.",
+      "posterUrl": ""
+    },
+    {
+      "id": 10,
+      "tmdbId": 194,
+      "wikiTitle": "Amélie",
+      "title": "Le Fabuleux Destin d'Amélie Poulain",
+      "originalTitle": "Le Fabuleux Destin d'Amélie Poulain",
+      "year": 2001,
+      "director": "Jean-Pierre Jeunet",
+      "genres": [
+        "Comédie",
+        "Romance"
+      ],
+      "runtime": 122,
+      "synopsis": "À Montmartre, une serveuse timide décide d'améliorer en secret la vie des gens qui l'entourent, au risque d'oublier la sienne.",
+      "posterUrl": ""
+    },
+    {
+      "id": 11,
+      "tmdbId": 129,
+      "wikiTitle": "Spirited Away",
+      "title": "Le Voyage de Chihiro",
+      "originalTitle": "Sen to Chihiro no kamikakushi",
+      "year": 2001,
+      "director": "Hayao Miyazaki",
+      "genres": [
+        "Animation",
+        "Fantastique"
+      ],
+      "runtime": 125,
+      "synopsis": "Une fillette se retrouve piégée dans un monde d'esprits et doit travailler dans des bains publics pour sauver ses parents transformés en cochons.",
+      "posterUrl": ""
+    },
+    {
+      "id": 12,
+      "tmdbId": 128,
+      "wikiTitle": "Princess Mononoke",
+      "title": "Princesse Mononoké",
+      "originalTitle": "Mononoke-hime",
+      "year": 1997,
+      "director": "Hayao Miyazaki",
+      "genres": [
+        "Animation",
+        "Fantastique",
+        "Aventure"
+      ],
+      "runtime": 134,
+      "synopsis": "Un jeune prince maudit se retrouve au cœur d'une guerre entre les dieux de la forêt et les humains qui exploitent ses ressources.",
+      "posterUrl": ""
+    },
+    {
+      "id": 13,
+      "tmdbId": 496243,
+      "wikiTitle": "Parasite (2019 film)",
+      "title": "Parasite",
+      "originalTitle": "Gisaengchung",
+      "year": 2019,
+      "director": "Bong Joon-ho",
+      "genres": [
+        "Thriller",
+        "Drame",
+        "Comédie"
+      ],
+      "runtime": 132,
+      "synopsis": "Une famille pauvre s'infiltre un à un au service d'une famille riche, jusqu'à ce qu'un secret enfoui dans la maison bouleverse tout.",
+      "posterUrl": ""
+    },
+    {
+      "id": 14,
+      "tmdbId": 313369,
+      "wikiTitle": "La La Land",
+      "title": "La La Land",
+      "originalTitle": "La La Land",
+      "year": 2016,
+      "director": "Damien Chazelle",
+      "genres": [
+        "Musical",
+        "Romance",
+        "Drame"
+      ],
+      "runtime": 128,
+      "synopsis": "À Los Angeles, une actrice en devenir et un pianiste de jazz tombent amoureux alors que leurs ambitions les poussent dans des directions opposées.",
+      "posterUrl": ""
+    },
+    {
+      "id": 15,
+      "tmdbId": 244786,
+      "wikiTitle": "Whiplash (2014 film)",
+      "title": "Whiplash",
+      "originalTitle": "Whiplash",
+      "year": 2014,
+      "director": "Damien Chazelle",
+      "genres": [
+        "Drame",
+        "Musical"
+      ],
+      "runtime": 107,
+      "synopsis": "Un jeune batteur intègre le meilleur conservatoire du pays sous la direction d'un professeur aux méthodes brutales.",
+      "posterUrl": ""
+    },
+    {
+      "id": 16,
+      "tmdbId": 419430,
+      "wikiTitle": "Get Out",
+      "title": "Get Out",
+      "originalTitle": "Get Out",
+      "year": 2017,
+      "director": "Jordan Peele",
+      "genres": [
+        "Horreur",
+        "Thriller",
+        "Mystère"
+      ],
+      "runtime": 104,
+      "synopsis": "Un jeune homme rend visite à la famille de sa compagne pour un week-end qui devient de plus en plus inquiétant.",
+      "posterUrl": ""
+    },
+    {
+      "id": 17,
+      "tmdbId": 76341,
+      "wikiTitle": "Mad Max: Fury Road",
+      "title": "Mad Max : Fury Road",
+      "originalTitle": "Mad Max: Fury Road",
+      "year": 2015,
+      "director": "George Miller",
+      "genres": [
+        "Action",
+        "Aventure",
+        "Science-fiction"
+      ],
+      "runtime": 120,
+      "synopsis": "Dans un désert post-apocalyptique, une guerrière et un vagabond fuient un tyran à bord d'un camion de guerre.",
+      "posterUrl": ""
+    },
+    {
+      "id": 18,
+      "tmdbId": 152601,
+      "wikiTitle": "Her (film)",
+      "title": "Her",
+      "originalTitle": "Her",
+      "year": 2013,
+      "director": "Spike Jonze",
+      "genres": [
+        "Romance",
+        "Science-fiction",
+        "Drame"
+      ],
+      "runtime": 126,
+      "synopsis": "Un écrivain solitaire tombe amoureux d'une intelligence artificielle dotée d'une voix et d'une personnalité attachantes.",
+      "posterUrl": ""
+    },
+    {
+      "id": 19,
+      "tmdbId": 329865,
+      "wikiTitle": "Arrival (film)",
+      "title": "Premier Contact",
+      "originalTitle": "Arrival",
+      "year": 2016,
+      "director": "Denis Villeneuve",
+      "genres": [
+        "Science-fiction",
+        "Drame",
+        "Mystère"
+      ],
+      "runtime": 116,
+      "synopsis": "Une linguiste est chargée de communiquer avec des extraterrestres arrivés sur Terre, et leur langage change sa perception du temps.",
+      "posterUrl": ""
+    },
+    {
+      "id": 20,
+      "tmdbId": 335984,
+      "wikiTitle": "Blade Runner 2049",
+      "title": "Blade Runner 2049",
+      "originalTitle": "Blade Runner 2049",
+      "year": 2017,
+      "director": "Denis Villeneuve",
+      "genres": [
+        "Science-fiction",
+        "Drame"
+      ],
+      "runtime": 164,
+      "synopsis": "Un blade runner découvre un secret qui pourrait faire basculer la société et part à la recherche d'un ancien agent disparu.",
+      "posterUrl": ""
+    },
+    {
+      "id": 21,
+      "tmdbId": 438631,
+      "wikiTitle": "Dune (2021 film)",
+      "title": "Dune",
+      "originalTitle": "Dune",
+      "year": 2021,
+      "director": "Denis Villeneuve",
+      "genres": [
+        "Science-fiction",
+        "Aventure"
+      ],
+      "runtime": 155,
+      "synopsis": "L'héritier d'une grande famille est envoyé sur Arrakis, planète désertique qui abrite la ressource la plus précieuse de l'univers.",
+      "posterUrl": ""
+    },
+    {
+      "id": 22,
+      "tmdbId": 545611,
+      "wikiTitle": "Everything Everywhere All at Once",
+      "title": "Everything Everywhere All at Once",
+      "originalTitle": "Everything Everywhere All at Once",
+      "year": 2022,
+      "director": "Daniel Kwan et Daniel Scheinert",
+      "genres": [
+        "Science-fiction",
+        "Comédie",
+        "Action"
+      ],
+      "runtime": 139,
+      "synopsis": "Une gérante de laverie débordée découvre qu'elle doit sauver le multivers en se connectant à ses vies parallèles.",
+      "posterUrl": ""
+    },
+    {
+      "id": 23,
+      "tmdbId": 475557,
+      "wikiTitle": "Joker (2019 film)",
+      "title": "Joker",
+      "originalTitle": "Joker",
+      "year": 2019,
+      "director": "Todd Phillips",
+      "genres": [
+        "Crime",
+        "Drame",
+        "Thriller"
+      ],
+      "runtime": 122,
+      "synopsis": "À Gotham, un comédien raté et marginalisé sombre peu à peu dans la folie et la violence.",
+      "posterUrl": ""
+    },
+    {
+      "id": 24,
+      "tmdbId": 354912,
+      "wikiTitle": "Coco (2017 film)",
+      "title": "Coco",
+      "originalTitle": "Coco",
+      "year": 2017,
+      "director": "Lee Unkrich",
+      "genres": [
+        "Animation",
+        "Fantastique",
+        "Musical"
+      ],
+      "runtime": 105,
+      "synopsis": "Un garçon passionné de musique se retrouve au pays des morts et part à la recherche de son arrière-arrière-grand-père.",
+      "posterUrl": ""
+    },
+    {
+      "id": 25,
+      "tmdbId": 862,
+      "wikiTitle": "Toy Story",
+      "title": "Toy Story",
+      "originalTitle": "Toy Story",
+      "year": 1995,
+      "director": "John Lasseter",
+      "genres": [
+        "Animation",
+        "Comédie",
+        "Aventure"
+      ],
+      "runtime": 81,
+      "synopsis": "Le cow-boy préféré d'un enfant voit sa place menacée par l'arrivée d'un astronaute en plastique très sûr de lui.",
+      "posterUrl": ""
+    },
+    {
+      "id": 26,
+      "tmdbId": 372058,
+      "wikiTitle": "Your Name",
+      "title": "Your Name",
+      "originalTitle": "Kimi no na wa.",
+      "year": 2016,
+      "director": "Makoto Shinkai",
+      "genres": [
+        "Animation",
+        "Romance",
+        "Fantastique"
+      ],
+      "runtime": 106,
+      "synopsis": "Deux adolescents qui ne se connaissent pas échangent mystérieusement leurs corps et cherchent à se retrouver.",
+      "posterUrl": ""
+    },
+    {
+      "id": 27,
+      "tmdbId": 872585,
+      "wikiTitle": "Oppenheimer (film)",
+      "title": "Oppenheimer",
+      "originalTitle": "Oppenheimer",
+      "year": 2023,
+      "director": "Christopher Nolan",
+      "genres": [
+        "Drame",
+        "Histoire"
+      ],
+      "runtime": 180,
+      "synopsis": "Le portrait du physicien qui a dirigé le projet Manhattan et des conséquences morales de la bombe atomique.",
+      "posterUrl": ""
+    },
+    {
+      "id": 28,
+      "tmdbId": 120467,
+      "wikiTitle": "The Grand Budapest Hotel",
+      "title": "The Grand Budapest Hotel",
+      "originalTitle": "The Grand Budapest Hotel",
+      "year": 2014,
+      "director": "Wes Anderson",
+      "genres": [
+        "Comédie",
+        "Aventure"
+      ],
+      "runtime": 99,
+      "synopsis": "Le concierge d'un palace européen et son jeune groom sont mêlés au vol d'un tableau et à une querelle d'héritage.",
+      "posterUrl": ""
+    },
+    {
+      "id": 29,
+      "tmdbId": 376867,
+      "wikiTitle": "Moonlight (2016 film)",
+      "title": "Moonlight",
+      "originalTitle": "Moonlight",
+      "year": 2016,
+      "director": "Barry Jenkins",
+      "genres": [
+        "Drame"
+      ],
+      "runtime": 111,
+      "synopsis": "Trois chapitres de la vie d'un jeune homme noir de Miami, de l'enfance à l'âge adulte, en quête de son identité.",
+      "posterUrl": ""
+    },
+    {
+      "id": 30,
+      "tmdbId": 98,
+      "wikiTitle": "Gladiator (2000 film)",
+      "title": "Gladiator",
+      "originalTitle": "Gladiator",
+      "year": 2000,
+      "director": "Ridley Scott",
+      "genres": [
+        "Action",
+        "Drame",
+        "Aventure"
+      ],
+      "runtime": 155,
+      "synopsis": "Trahi et réduit en esclavage, un général romain devient gladiateur pour se venger de l'empereur qui a tué sa famille.",
+      "posterUrl": ""
+    },
+    {
+      "id": 31,
+      "tmdbId": 807,
+      "wikiTitle": "Seven (1995 film)",
+      "title": "Seven",
+      "originalTitle": "Se7en",
+      "year": 1995,
+      "director": "David Fincher",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Mystère"
+      ],
+      "runtime": 127,
+      "synopsis": "Deux inspecteurs traquent un tueur en série qui s'inspire des sept péchés capitaux.",
+      "posterUrl": ""
+    },
+    {
+      "id": 32,
+      "tmdbId": 37799,
+      "wikiTitle": "The Social Network",
+      "title": "The Social Network",
+      "originalTitle": "The Social Network",
+      "year": 2010,
+      "director": "David Fincher",
+      "genres": [
+        "Drame"
+      ],
+      "runtime": 120,
+      "synopsis": "La naissance de Facebook et les procès qui ont opposé son fondateur à ses anciens associés.",
+      "posterUrl": ""
+    },
+    {
+      "id": 33,
+      "tmdbId": 391713,
+      "wikiTitle": "Lady Bird (film)",
+      "title": "Lady Bird",
+      "originalTitle": "Lady Bird",
+      "year": 2017,
+      "director": "Greta Gerwig",
+      "genres": [
+        "Comédie",
+        "Drame"
+      ],
+      "runtime": 94,
+      "synopsis": "À Sacramento, une lycéenne au caractère bien trempé vit sa dernière année avant l'université et une relation orageuse avec sa mère.",
+      "posterUrl": ""
+    },
+    {
+      "id": 34,
+      "tmdbId": 546554,
+      "wikiTitle": "Knives Out",
+      "title": "À couteaux tirés",
+      "originalTitle": "Knives Out",
+      "year": 2019,
+      "director": "Rian Johnson",
+      "genres": [
+        "Mystère",
+        "Comédie",
+        "Crime"
+      ],
+      "runtime": 130,
+      "synopsis": "Un célèbre romancier est retrouvé mort le soir de ses 85 ans ; un détective excentrique enquête sur sa famille.",
+      "posterUrl": ""
+    },
+    {
+      "id": 35,
+      "tmdbId": 493922,
+      "wikiTitle": "Hereditary (film)",
+      "title": "Hérédité",
+      "originalTitle": "Hereditary",
+      "year": 2018,
+      "director": "Ari Aster",
+      "genres": [
+        "Horreur",
+        "Mystère",
+        "Drame"
+      ],
+      "runtime": 127,
+      "synopsis": "Après la mort de sa grand-mère, une famille découvre des secrets terrifiants sur ses origines.",
+      "posterUrl": ""
+    },
+    {
+      "id": 36,
+      "tmdbId": 150540,
+      "wikiTitle": "Inside Out (2015 film)",
+      "title": "Vice-versa",
+      "originalTitle": "Inside Out",
+      "year": 2015,
+      "director": "Pete Docter",
+      "genres": [
+        "Animation",
+        "Comédie",
+        "Drame"
+      ],
+      "runtime": 95,
+      "synopsis": "Dans la tête d'une fillette qui déménage, cinq émotions tentent de garder le contrôle.",
+      "posterUrl": ""
+    },
+    {
+      "id": 37,
+      "tmdbId": 14160,
+      "wikiTitle": "Up (2009 film)",
+      "title": "Là-haut",
+      "originalTitle": "Up",
+      "year": 2009,
+      "director": "Pete Docter",
+      "genres": [
+        "Animation",
+        "Aventure",
+        "Comédie"
+      ],
+      "runtime": 96,
+      "synopsis": "Un veuf grincheux accroche des milliers de ballons à sa maison pour partir en Amérique du Sud, avec un jeune scout clandestin.",
+      "posterUrl": ""
+    },
+    {
+      "id": 38,
+      "tmdbId": 346698,
+      "wikiTitle": "Barbie (film)",
+      "title": "Barbie",
+      "originalTitle": "Barbie",
+      "year": 2023,
+      "director": "Greta Gerwig",
+      "genres": [
+        "Comédie",
+        "Fantastique"
+      ],
+      "runtime": 114,
+      "synopsis": "Chassée de Barbieland après une crise existentielle, Barbie part dans le monde réel avec Ken.",
+      "posterUrl": ""
+    },
+    {
+      "id": 39,
+      "tmdbId": 597,
+      "wikiTitle": "Titanic (1997 film)",
+      "title": "Titanic",
+      "originalTitle": "Titanic",
+      "year": 1997,
+      "director": "James Cameron",
+      "genres": [
+        "Romance",
+        "Drame"
+      ],
+      "runtime": 194,
+      "synopsis": "À bord du paquebot réputé insubmersible, une jeune aristocrate et un artiste sans le sou vivent une histoire d'amour.",
+      "posterUrl": ""
+    },
+    {
+      "id": 40,
+      "tmdbId": 120,
+      "wikiTitle": "The Lord of the Rings: The Fellowship of the Ring",
+      "title": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "originalTitle": "The Lord of the Rings: The Fellowship of the Ring",
+      "year": 2001,
+      "director": "Peter Jackson",
+      "genres": [
+        "Aventure",
+        "Fantastique",
+        "Action"
+      ],
+      "runtime": 178,
+      "synopsis": "Un jeune hobbit hérite d'un anneau maléfique et part avec huit compagnons pour le détruire.",
+      "posterUrl": ""
+    },
+    {
+      "id": 41,
+      "tmdbId": 324857,
+      "wikiTitle": "Spider-Man: Into the Spider-Verse",
+      "title": "Spider-Man : New Generation",
+      "originalTitle": "Spider-Man: Into the Spider-Verse",
+      "year": 2018,
+      "director": "Bob Persichetti, Peter Ramsey et Rodney Rothman",
+      "genres": [
+        "Animation",
+        "Action",
+        "Science-fiction"
+      ],
+      "runtime": 117,
+      "synopsis": "Un adolescent de Brooklyn devient Spider-Man et rencontre d'autres héros araignées venus d'univers parallèles.",
+      "posterUrl": ""
+    },
+    {
+      "id": 42,
+      "tmdbId": 531428,
+      "wikiTitle": "Portrait of a Lady on Fire",
+      "title": "Portrait de la jeune fille en feu",
+      "originalTitle": "Portrait de la jeune fille en feu",
+      "year": 2019,
+      "director": "Céline Sciamma",
+      "genres": [
+        "Romance",
+        "Drame"
+      ],
+      "runtime": 122,
+      "synopsis": "En 1770, une peintre doit réaliser en secret le portrait de mariage d'une jeune femme qui refuse de poser.",
+      "posterUrl": ""
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "userId": 1,
+      "filmId": 6,
+      "rating": 5,
+      "text": "Un scénario à tiroirs parfaitement maîtrisé, la musique de Hans Zimmer fait le reste.",
+      "spoiler": false,
+      "createdAt": "2026-10-02T20:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "filmId": 7,
+      "rating": 5,
+      "text": "La scène du docking m'a scotché. Un film qui fait réfléchir sur le temps et la famille.",
+      "spoiler": false,
+      "createdAt": "2026-10-05T20:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "filmId": 8,
+      "rating": 4,
+      "text": "Visionnaire pour 1999, même si certains dialogues ont un peu vieilli.",
+      "spoiler": false,
+      "createdAt": "2026-10-11T20:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "filmId": 19,
+      "rating": 4,
+      "text": "Lent mais tellement intelligent. La révélation finale change tout le film.",
+      "spoiler": true,
+      "createdAt": "2026-10-20T20:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "userId": 1,
+      "filmId": 38,
+      "rating": 2,
+      "text": "Pas pour moi : de bonnes idées visuelles mais je me suis ennuyé.",
+      "spoiler": false,
+      "createdAt": "2026-11-02T20:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "userId": 2,
+      "filmId": 11,
+      "rating": 5,
+      "text": "Chef-d'œuvre absolu, chaque plan est une peinture.",
+      "spoiler": false,
+      "createdAt": "2026-09-15T20:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "userId": 2,
+      "filmId": 26,
+      "rating": 5,
+      "text": "J'ai pleuré deux fois. L'animation des ciels est sublime.",
+      "spoiler": false,
+      "createdAt": "2026-09-20T20:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "userId": 2,
+      "filmId": 14,
+      "rating": 4,
+      "text": "La fin douce-amère est parfaite, les couleurs sont magnifiques.",
+      "spoiler": true,
+      "createdAt": "2026-10-01T20:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "userId": 2,
+      "filmId": 10,
+      "rating": 4,
+      "text": "Charmant et poétique, Paris comme on le rêve.",
+      "spoiler": false,
+      "createdAt": "2026-10-14T20:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "userId": 2,
+      "filmId": 16,
+      "rating": 2,
+      "text": "Trop stressant pour moi, même si c'est bien fait.",
+      "spoiler": false,
+      "createdAt": "2026-10-30T20:00:00.000Z"
+    },
+    {
+      "id": 11,
+      "userId": 3,
+      "filmId": 31,
+      "rating": 5,
+      "text": "La fin dans le désert est l'une des plus marquantes du cinéma.",
+      "spoiler": true,
+      "createdAt": "2026-10-04T20:00:00.000Z"
+    },
+    {
+      "id": 12,
+      "userId": 3,
+      "filmId": 13,
+      "rating": 5,
+      "text": "Satire sociale brillante, impossible de deviner la suite.",
+      "spoiler": false,
+      "createdAt": "2026-10-09T20:00:00.000Z"
+    },
+    {
+      "id": 13,
+      "userId": 3,
+      "filmId": 16,
+      "rating": 4,
+      "text": "Malaise permanent, mise en scène très maligne.",
+      "spoiler": false,
+      "createdAt": "2026-10-16T20:00:00.000Z"
+    },
+    {
+      "id": 14,
+      "userId": 3,
+      "filmId": 35,
+      "rating": 4,
+      "text": "Terrifiant, la dernière demi-heure est éprouvante.",
+      "spoiler": false,
+      "createdAt": "2026-10-25T20:00:00.000Z"
+    },
+    {
+      "id": 15,
+      "userId": 3,
+      "filmId": 24,
+      "rating": 3,
+      "text": "Mignon mais trop prévisible pour moi.",
+      "spoiler": false,
+      "createdAt": "2026-11-05T20:00:00.000Z"
+    },
+    {
+      "id": 16,
+      "userId": 3,
+      "filmId": 3,
+      "rating": 5,
+      "text": "Heath Ledger est hallucinant en Joker.",
+      "spoiler": false,
+      "createdAt": "2026-11-12T20:00:00.000Z"
+    }
+  ],
+  "entries": [
+    {
+      "id": 1,
+      "userId": 1,
+      "filmId": 6,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "filmId": 7,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "filmId": 8,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "filmId": 19,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "userId": 1,
+      "filmId": 38,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "userId": 1,
+      "filmId": 20,
+      "status": "watchlist",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "userId": 1,
+      "filmId": 21,
+      "status": "watchlist",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "userId": 2,
+      "filmId": 11,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "userId": 2,
+      "filmId": 26,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "userId": 2,
+      "filmId": 14,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 11,
+      "userId": 2,
+      "filmId": 10,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 12,
+      "userId": 2,
+      "filmId": 16,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 13,
+      "userId": 2,
+      "filmId": 12,
+      "status": "watchlist",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 14,
+      "userId": 2,
+      "filmId": 42,
+      "status": "watchlist",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 15,
+      "userId": 3,
+      "filmId": 31,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 16,
+      "userId": 3,
+      "filmId": 13,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 17,
+      "userId": 3,
+      "filmId": 16,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 18,
+      "userId": 3,
+      "filmId": 35,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 19,
+      "userId": 3,
+      "filmId": 24,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 20,
+      "userId": 3,
+      "filmId": 3,
+      "status": "watched",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    },
+    {
+      "id": 21,
+      "userId": 3,
+      "filmId": 34,
+      "status": "watchlist",
+      "addedAt": "2026-11-01T12:00:00.000Z"
+    }
+  ]
+}
